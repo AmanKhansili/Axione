@@ -11,14 +11,13 @@
 
 .section-header h1 {
   margin: 16px 0;
-  font-size: clamp(38px, 5vw, 56px);
+  font-size: clamp(2rem, 3vw, 2rem);
   line-height: 1.2;
 }
 
 .section-header p {
   max-width: 680px;
   margin: 0 auto;
-  font-size: 17px;
   line-height: 1.8;
 }
 
@@ -61,15 +60,14 @@
 
 .blog-category {
   position: absolute;
-  left: 20px;
-  bottom: 18px;
+  bottom: 0px;
   padding: 7px 14px;
   color: #fff;
   background: var(--gradient);
-  border-radius: 30px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.4px;
+  border-radius: 0 20px 0 0;
 }
 
 .blog-content {
@@ -182,5 +180,81 @@
   }
   .blog-meta {
     gap: 12px;
+  }
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 50px;
+  padding-bottom: 20px;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-btn,
+.page-number {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.page-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pagination-btn:hover:not(:disabled),
+.page-number:hover {
+  transform: translateY(-1px);
+}
+
+.page-number.active {
+  background: var(--primary-color, #2563eb);
+  color: #fff;
+  border-color: var(--primary-color, #2563eb);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .pagination {
+    gap: 10px;
+  }
+
+  .pagination-btn {
+    padding: 9px 12px;
+  }
+
+  .pagination-btn i {
+    display: none;
+  }
+
+  .page-number {
+    width: 36px;
+    height: 36px;
   }
 }

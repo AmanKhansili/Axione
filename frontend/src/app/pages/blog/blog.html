@@ -17,7 +17,7 @@
       </div>
     } @else if (blogs.length > 0) {
       <div class="blog-grid">
-        @for (blog of blogs; track blog.id) {
+        @for (blog of paginatedBlogs; track blog.id) {
           <article class="blog-card">
             <div class="blog-image">
               @if (blog.image) {
@@ -33,7 +33,6 @@
               <div class="blog-meta">
                 <span>
                   <i class="ri-calendar-line"></i>
-
                   {{ blog.createdAt | date: 'MMM d, yyyy, h:mm a' }}
                 </span>
 
@@ -59,9 +58,43 @@
           </article>
         }
       </div>
+
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <!-- Previous Button -->
+          <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+            <i class="ri-arrow-left-line"></i>
+            Previous
+          </button>
+
+          <!-- Page Numbers -->
+          <div class="pagination-pages">
+            @for (page of [].constructor(totalPages); track $index) {
+              <button
+                class="page-number"
+                [class.active]="currentPage === $index + 1"
+                (click)="goToPage($index + 1)"
+              >
+                {{ $index + 1 }}
+              </button>
+            }
+          </div>
+
+          <!-- Next Button -->
+          <button
+            class="pagination-btn"
+            [disabled]="currentPage === totalPages"
+            (click)="nextPage()"
+          >
+            Next
+            <i class="ri-arrow-right-line"></i>
+          </button>
+        </div>
+      }
     } @else {
       <div class="blog-status">
         <h3>No blogs available</h3>
+
         <p>New articles will be published soon.</p>
       </div>
     }

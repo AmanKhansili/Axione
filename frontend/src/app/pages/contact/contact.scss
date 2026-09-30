@@ -8,7 +8,7 @@
 
 .contact-hero h1 {
   margin: 20px 0;
-  font-size: 60px;
+  font-size: clamp(2rem, 3vw, 2rem);
 }
 
 .contact-hero h1 span {
